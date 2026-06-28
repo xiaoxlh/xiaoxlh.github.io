@@ -1,0 +1,689 @@
+/* ============================================================
+ * 响应式样式 - 覆盖桌面端、平板端、手机端、手表端
+ * ============================================================ */
+
+/* ---------- 桌面端 (>= 1024px) ---------- */
+@media (min-width: 1024px) {
+    .app-container {
+        padding: var(--space-xl) var(--space-xl) var(--space-md);
+        max-width: 1100px;
+    }
+
+    .app-title {
+        font-size: var(--font-size-xxl);
+    }
+
+    .app-main {
+        grid-template-columns: 1.1fr 1fr;
+        gap: var(--space-xl);
+    }
+
+    .input-label {
+        font-size: 28px;
+        min-width: 100px;
+    }
+
+    .score-input {
+        font-size: 20px;
+        padding: 14px 24px;
+    }
+
+    .score-total-section {
+        min-height: 500px;
+    }
+
+    .total-card {
+        max-width: 440px;
+        border-radius: 50%;
+        padding: var(--space-xl) var(--space-xl);
+    }
+
+    .total-label {
+        font-size: 32px;
+        margin-bottom: var(--space-lg);
+    }
+
+    .total-numbers {
+        flex-direction: column;
+        gap: var(--space-md);
+        margin-bottom: var(--space-lg);
+    }
+
+    .total-value {
+        font-size: 120px;
+    }
+
+    .total-decimal {
+        font-size: 40px;
+    }
+
+    .total-subtitle {
+        font-size: 18px;
+    }
+}
+
+/* ---------- 平板端 (768px - 1023px) ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .app-container {
+        padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+
+    .app-title {
+        font-size: 56px;
+    }
+
+    .app-main {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-lg);
+    }
+
+    .input-label {
+        font-size: 24px;
+        min-width: 90px;
+    }
+
+    .score-input {
+        font-size: 18px;
+        padding: 12px 20px;
+    }
+
+    .score-total-section {
+        min-height: 400px;
+    }
+
+    .total-card {
+        max-width: 360px;
+        border-radius: 50%;
+    }
+
+    .total-label {
+        font-size: 28px;
+        margin-bottom: var(--space-md);
+    }
+
+    .total-numbers {
+        flex-direction: column;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+    }
+
+    .total-value {
+        font-size: 96px;
+    }
+
+    .total-decimal {
+        font-size: 32px;
+    }
+
+    .total-subtitle {
+        font-size: 16px;
+    }
+}
+
+/* ---------- 手机端 (< 768px) ---------- */
+@media (max-width: 767px) {
+    :root {
+        --space-lg: 20px;
+        --space-xl: 24px;
+    }
+
+    .app-container {
+        padding: var(--space-md) var(--space-md) var(--space-sm);
+        max-width: 100%;
+    }
+
+    .app-header {
+        margin-bottom: var(--space-lg);
+    }
+
+    .app-title {
+        font-size: 44px;
+        border-bottom-width: 2px;
+    }
+
+    .app-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: var(--space-lg);
+    }
+
+    .score-input-section {
+        order: 1;
+    }
+
+    .score-total-section {
+        order: 2;
+        position: sticky;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        min-height: auto;
+        padding: var(--space-sm) var(--space-sm);
+        background: linear-gradient(to top, var(--color-bg) 60%, transparent);
+        transition: opacity 0.12s ease-out;
+        opacity: 1;
+        will-change: opacity;
+        z-index: 50;
+    }
+
+    .score-total-section.is-dimmed {
+        opacity: 0;
+    }
+
+    .input-row {
+        gap: var(--space-sm);
+        padding: 4px 0;
+    }
+
+    .input-label {
+        font-size: var(--font-size-lg);
+        min-width: 60px;
+    }
+
+    .score-input {
+        font-size: var(--font-size-md);
+        padding: 10px 18px;
+    }
+
+    .total-card {
+        max-width: 100%;
+        aspect-ratio: auto;
+        border-radius: var(--radius-lg);
+        padding: var(--space-lg) var(--space-lg);
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        align-content: flex-start;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .total-label {
+        font-size: var(--font-size-lg);
+        margin-bottom: 0;
+        width: auto;
+        text-align: left;
+        letter-spacing: 1px;
+        margin-right: 0;
+        flex-shrink: 0;
+        order: 1;
+    }
+
+    .total-numbers {
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 8px;
+        width: auto;
+        flex: 0 1 auto;
+        margin-bottom: 0;
+        flex-wrap: wrap;
+        order: 2;
+    }
+
+    .total-value {
+        font-size: 56px;
+        margin-bottom: 0;
+        letter-spacing: -1px;
+    }
+
+    .total-decimal {
+        font-size: 24px;
+    }
+
+    .total-subtitle {
+        font-size: var(--font-size-sm);
+        order: 10;
+        width: 100%;
+        text-align: left;
+        padding-top: 4px;
+    }
+}
+
+/* 小屏手机 (< 480px) */
+@media (max-width: 479px) {
+    .app-container {
+        padding: var(--space-sm) var(--space-sm) var(--space-xs);
+    }
+
+    .app-title {
+        font-size: 36px;
+    }
+
+    .app-header {
+        margin-bottom: var(--space-md);
+    }
+
+    .input-label {
+        font-size: 20px;
+        min-width: 52px;
+    }
+
+    .score-input {
+        font-size: 16px;
+        padding: 8px 14px;
+    }
+
+    .total-card {
+        padding: var(--space-md) var(--space-md);
+    }
+
+    .total-label {
+        font-size: 20px;
+    }
+
+    .total-numbers {
+        gap: var(--space-sm);
+    }
+
+    .total-value {
+        font-size: 44px;
+    }
+
+    .total-decimal {
+        font-size: 20px;
+    }
+
+    .total-subtitle {
+        font-size: 13px;
+    }
+}
+
+/* ---------- 手表端 (< 400px, 圆形屏幕适配) ---------- */
+@media (max-width: 399px) {
+    /* 手表端覆盖 - 进入圆形屏幕适配 */
+}
+
+/* 手表端通过 device-watch 类激活 (JavaScript 检测) */
+body.device-watch {
+    --color-bg: #F3F7FF;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    background: var(--color-bg);
+}
+
+body.device-watch .app-container {
+    width: min(92vw, 92dvh, 400px);
+    height: min(92vw, 92dvh, 400px);
+    max-width: 100%;
+    padding: 8% 8%;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+body.device-watch .app-main {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 6%;
+    flex: 1;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+}
+
+body.device-watch .app-header {
+    display: block !important;
+    margin-bottom: 4%;
+    text-align: center;
+}
+
+body.device-watch .app-title {
+    font-size: 28px;
+    font-weight: 800;
+    border-bottom-width: 2px;
+    padding-bottom: 2px;
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+body.device-watch .app-footer {
+    display: block !important;
+    margin-top: 2%;
+    text-align: center;
+    font-size: 9px;
+    color: var(--color-text-placeholder);
+    flex-shrink: 0;
+    padding-bottom: 2px;
+}
+
+body.device-watch .score-input-section {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    order: 1;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+body.device-watch .score-input-section::-webkit-scrollbar {
+    display: none;
+}
+
+body.device-watch .score-form {
+    gap: 6px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 2%;
+}
+
+body.device-watch .input-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+body.device-watch .input-label {
+    font-size: 15px;
+    font-weight: 700;
+    min-width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--color-text-primary);
+}
+
+body.device-watch .score-input {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    min-width: 0;
+    flex: 0 1 auto;
+    max-width: 60%;
+    text-align: left;
+}
+
+body.device-watch .score-input::placeholder {
+    font-size: 12px;
+}
+
+body.device-watch .score-total-section {
+    position: static;
+    min-height: auto;
+    order: 2;
+    flex-shrink: 0;
+    padding: 0;
+    background: transparent;
+    transition: opacity 0.12s ease-out;
+    opacity: 1;
+    will-change: opacity;
+    display: block;
+    margin-top: 2%;
+}
+
+body.device-watch .score-total-section.is-dimmed {
+    opacity: 0;
+}
+
+body.device-watch .total-card {
+    padding: 10px 14px 16px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 999px 999px 40px 40px / 120px 120px 40px 40px;
+    background: var(--color-total-card-bg);
+    width: 100%;
+    max-width: 100%;
+}
+
+body.device-watch .total-label {
+    font-size: 14px;
+    width: auto;
+    text-align: center;
+    order: 1;
+    margin-bottom: 0;
+    letter-spacing: 1px;
+    margin-right: 0;
+    flex-shrink: 0;
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+body.device-watch .total-numbers {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    width: auto;
+    flex: 0 1 auto;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    order: 2;
+}
+
+body.device-watch .total-value {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 0;
+    letter-spacing: -1px;
+    font-weight: 800;
+}
+
+body.device-watch .total-decimal {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+body.device-watch .total-subtitle {
+    font-size: 11px;
+    width: 100%;
+    text-align: center;
+    order: 10;
+    padding-top: 4px;
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+/* 超小型手表 (< 280px) */
+@media (max-width: 279px) {
+    body.device-watch .app-title {
+        font-size: 22px;
+    }
+
+    body.device-watch .input-label {
+        font-size: 13px;
+    }
+
+    body.device-watch .score-input {
+        font-size: 11px;
+        padding: 5px 12px;
+    }
+
+    body.device-watch .total-value {
+        font-size: 28px;
+    }
+
+    body.device-watch .total-decimal {
+        font-size: 14px;
+    }
+
+    body.device-watch .total-label,
+    body.device-watch .total-subtitle {
+        font-size: 11px;
+    }
+
+    body.device-watch .app-footer {
+        font-size: 8px;
+    }
+
+    body.device-watch .app-container {
+        padding: 8% 8%;
+    }
+
+    body.device-watch .app-main {
+        gap: 4%;
+    }
+
+    body.device-watch .total-card {
+        padding: 8px 12px 12px;
+        gap: 4px;
+    }
+}
+
+/* 方形手表 / 非圆形小屏幕设备 - 不使用body.device-watch时 */
+@media (max-width: 359px) {
+    body:not(.device-watch) .app-title {
+        font-size: 28px;
+    }
+
+    body:not(.device-watch) .input-label {
+        font-size: 16px;
+        min-width: 44px;
+    }
+
+    body:not(.device-watch) .score-input {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+
+    body:not(.device-watch) .total-value {
+        font-size: 44px;
+    }
+}
+
+/* 横向模式 - 平板 & 桌面 */
+@media (min-width: 768px) and (orientation: landscape) {
+    .score-total-section {
+        min-height: auto;
+    }
+}
+
+/* 横向模式 - 手机 & 手表 */
+@media (max-width: 767px) and (orientation: landscape) {
+    .app-container {
+        padding: var(--space-sm) var(--space-lg);
+    }
+
+    .app-main {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: none;
+        gap: var(--space-md);
+    }
+
+    .score-input-section {
+        order: 0;
+    }
+
+    .score-total-section {
+        order: 0;
+        position: static;
+        min-height: 300px;
+    }
+
+    .total-card {
+        max-width: 320px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .total-numbers {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* 高DPI / Retina 屏优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .app-container {
+        max-width: 100%;
+    }
+
+    .score-input {
+        border: 1px solid #ccc;
+        background: #fff;
+    }
+
+    .total-card {
+        break-inside: avoid;
+    }
+}
+
+/* 减少动画 (用户偏好) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .total-card:hover {
+        transform: none;
+    }
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-primary: #FF6441;
+        --color-primary-light: #FF8A70;
+        --color-primary-faded: #6b352a;
+        --color-secondary: #7BA3FF;
+        --color-bg: #0d1220;
+        --color-card-bg: #1a2235;
+        --color-total-card-bg: #2a1f25;
+        --color-text-primary: #f5f5f5;
+        --color-text-secondary: #a0a6b3;
+        --color-text-placeholder: #8a8a8a;
+        --color-input-bg: #1a2235;
+        --color-input-border: #3a4560;
+    }
+
+    body.device-watch .app-container {
+        background: var(--color-bg);
+    }
+
+    .score-input:focus {
+        background: #252f45;
+    }
+
+    .score-input {
+        color: #d0d0d0;
+    }
+
+    .score-input::placeholder {
+        color: #8a8a8a;
+    }
+}
